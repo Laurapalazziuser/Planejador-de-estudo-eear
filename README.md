@@ -18,7 +18,7 @@ Os dados (blocos concluídos, edital, simulados, histórico de registros e estad
 
 ## Estrutura dos arquivos
 
-* `index.html` — estrutura, estilos, lógica da aplicação e bloqueio por PIN.
+* `prototipo.html` — estrutura, estilos, lógica da aplicação e bloqueio por PIN.
 * `manifest.json` — configurações de instalação como PWA.
 * `service-worker.js` — suporte a cache e funcionamento offline.
 * `icon.jpeg` — ícone da aplicação.
