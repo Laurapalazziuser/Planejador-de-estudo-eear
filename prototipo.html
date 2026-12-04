@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EEAR • BCT">
+  <title>EEAR • BCT</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="icon.jpeg">
+  <link rel="apple-touch-icon" href="icon.jpeg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e1322;
+      --card: #161c2e;
+      --line: #7a4a2a;
+      --or: #ff5a0a;
+      --am: #ffa726;
+      --tx: #f4e6d6;
+      --mut: #a8dcff;
+      --gr: #3fb55f;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: inherit;
+      margin: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: #05070d;
+      color: var(--tx);
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    h1,
+    h2,
+    .k {
+      font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+      font-weight: 700;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 0;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.on {
+      display: block;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .emblem {
+      width: 48px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #171e33, #0d1222);
+      border: 1px solid #35568c;
+      box-shadow: 0 0 12px rgba(59, 130, 246, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .emblem svg {
+      width: 40px;
+      height: 36px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #ffd9b8;
+    }
+
+    h1 i {
+      color: var(--or);
+      font-style: normal;
+    }
+
+    h2 {
+      font-size: 21px;
+      color: var(--tx);
+    }
+
+    .pill {
+      border: 1px solid var(--or);
+      border-radius: 22px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--tx);
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 14px;
+    }
+
+    .mut {
+      color: var(--mut);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .foco h2 {
+      margin-bottom: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .sub {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 19px;
+      color: var(--tx);
+    }
+
+    .sub .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rg {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex: none;
+    }
+
+    .rg svg {
+      transform: rotate(-90deg);
+    }
+
+    .rg span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .sub .m {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .sub .m b {
+      color: var(--am);
+    }
+
+    .tag {
+      font-size: 11.5px;
+      background: #3b2113;
+      color: var(--am);
+      padding: 5px 7px;
+      border-radius: 7px;
+      line-height: 1.3;
+    }
+
+    .tg {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0e1322aa;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+
+    .sw {
+      width: 46px;
+      height: 26px;
+      border-radius: 13px;
+      background: #3a4052;
+      position: relative;
+      border: 0;
+      flex: none;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .sw::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s;
+    }
+
+    .sw.on {
+      background: var(--or);
+    }
+
+    .sw.on::after {
+      transform: translateX(20px);
+    }
+
+
+
+    .stk {
+      position: sticky;
+      bottom: 0;
+      padding: 10px 0 12px;
+      background: linear-gradient(transparent, var(--bg) 25%);
+    }
+
+    .go {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: var(--or);
+      color: #17110c;
+      padding: 12px 14px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .go small {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .go:disabled {
+      background: #3a4052;
+      color: #aab;
+      cursor: default;
+    }
+
+    .go.alt {
+      background: none;
+      border: 1px solid var(--or);
+      color: var(--or);
+      font-size: 19px;
+      justify-content: center;
+    }
+
+    nav {
+      display: flex;
+      border-top: 1px solid #262d42;
+      background: #111729;
+      padding-bottom: 6px;
+    }
+
+    nav button {
+      flex: 1;
+      background: none;
+      border: 0;
+      color: var(--mut);
+      padding: 10px 0 6px;
+      font: inherit;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    nav button.on {
+      color: var(--or);
+    }
+
+    nav button.on::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--or);
+    }
+
+    nav svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .seg {
+      display: flex;
+      background: #161c2e;
+      border: 1px solid #262d42;
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 8px;
+    }
+
+    .seg button {
+      flex: 1;
+      border: 0;
+      background: none;
+      color: var(--mut);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 7px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .seg button.on {
+      background: var(--or);
+      color: #17110c;
+    }
+
+    .days,
+    .sj {
+      display: flex;
+      border-bottom: 1px solid #262d42;
+      margin: 10px 0 12px;
+      overflow-x: auto;
+    }
+
+    .days {
+      justify-content: space-between;
+    }
+
+    .sj {
+      gap: 18px;
+    }
+
+    .days button,
+    .sj button {
+      background: none;
+      border: 0;
+      color: var(--tx);
+      font: inherit;
+      font-size: 16px;
+      padding: 8px 6px;
+      position: relative;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sj button {
+      color: var(--mut);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 8px 0;
+    }
+
+    .days button.on,
+    .sj button.on {
+      color: var(--or);
+    }
+
+    .days button.on::after,
+    .sj button.on::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--or);
+    }
+
+    .days button.td::before {
+      content: "hoje";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--am);
+    }
+
+    .it {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: calc(100% - 26px);
+      background: var(--card);
+      border: 1px solid #262d42;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 0 0 9px 26px;
+      position: relative;
+      font: inherit;
+      font-size: 15px;
+      color: var(--tx);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .it::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      margin-top: -8px;
+      border-radius: 50%;
+      border: 2px solid #4a5168;
+      background: var(--bg);
+    }
+
+    .it.done::before {
+      background: var(--gr);
+      border-color: var(--gr);
+    }
+
+    .it.now {
+      border-color: var(--or);
+    }
+
+    .it.done span {
+      color: var(--mut);
+    }
+
+    .it b {
+      color: var(--am);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .rw {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid #262d42;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .rw>span:first-of-type {
+      flex: 1;
+    }
+
+    .ck {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #4a5168;
+      border-radius: 6px;
+      background: none;
+      flex: none;
+      color: #17110c;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .ck.on {
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .sec {
+      margin-bottom: 14px;
+    }
+
+    .sec h2 {
+      margin-bottom: 8px;
+    }
+
+    .tg.b2 {
+      border: 1px solid var(--or);
+      font-size: 19px;
+      padding: 10px 12px;
+    }
+
+    textarea,
+    input {
+      width: 100%;
+      background: #0e1322;
+      border: 1px solid #3a4052;
+      border-radius: 9px;
+      color: var(--tx);
+      font: inherit;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 84px;
+      resize: none;
+    }
+
+    textarea:focus,
+    input:focus {
+      outline: 2px solid var(--or);
+    }
+
+    .sc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .sc label {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .sc div div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .reg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      padding-bottom: 16px;
+    }
+
+    .reg-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .reg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .reg-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reg-date {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--am);
+    }
+
+    .reg-total {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--tx);
+      background: #0e1322;
+      border: 1px solid #3a4052;
+      border-radius: 8px;
+      padding: 2px 9px;
+    }
+
+    .reg-del {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid #4a5168;
+      background: #0e1322;
+      color: var(--mut);
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .reg-del:hover {
+      border-color: var(--or);
+      color: var(--or);
+    }
+
+    .reg-scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--tx);
+    }
+
+    .reg-scores span b {
+      color: var(--or);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+    }
+
+    .reg-fb {
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.45;
+      border-top: 1px solid #262d42;
+      padding-top: 8px;
+      white-space: pre-wrap;
+    }
+
+    #ov {
+      position: absolute;
+      inset: 0;
+      background: #05070df2;
+      z-index: 8;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #ov.on {
+      display: flex;
+    }
+
+    #ov .tm {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      color: var(--or);
+    }
+
+    #toast {
+      position: absolute;
+      left: 50%;
+      bottom: 90px;
+      transform: translateX(-50%);
+      background: #fff;
+      color: #111;
+      padding: 8px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      z-index: 9;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+      white-space: nowrap;
+    }
+
+    #toast.on {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
+    #lock {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #lock.hide {
+      display: none;
+    }
+
+    #lock input {
+      max-width: 220px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 6px;
+    }
+
+    #lock button {
+      max-width: 220px;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+
+    <div id="lock">
+      <h1>EEAR <i>•</i> BCT</h1>
+      <p class="mut">Digite o PIN de acesso para liberar o aplicativo.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
+      <button class="go" id="pinBtn">Entrar</button>
+      <p class="mut" id="pinErr" style="color:var(--or);min-height:20px"></p>
+    </div>
+
+    <main>
+      <!-- TELA 1: HOME -->
+      <section class="view on" id="v-home">
+        <div class="top">
+          <h1>EEAR <i>•</i> BCT</h1>
+          <button class="pill" id="installBtn" style="display:none">Instalar app</button>
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none">
+              <defs>
+                <linearGradient id="prataGrad" x1="12" y1="6" x2="68" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="45%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="azulDetalhe" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="50%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#1e3a8a" />
+                </linearGradient>
+              </defs>
+
+              <!-- Asa esquerda -->
+              <path
+                d="M36 22C25 21 15 15 8 5L11 11L7 12L12 16L9 17L15 21L12 22L18 26L15 27L22 32L20 34L28 38L27 40L36 42V22Z"
+                fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.9" stroke-linejoin="round" />
+              <!-- Detalhes azuis na asa esquerda -->
+              <path d="M16 17L28 22L27 25L15 21Z" fill="url(#azulDetalhe)" />
+              <path d="M18 23L29 27L28 30L17 26Z" fill="url(#azulDetalhe)" />
+              <path d="M21 29L30 32L29 35L20 32Z" fill="url(#azulDetalhe)" />
+              <path d="M24 35L32 37L31 40L23 38Z" fill="url(#azulDetalhe)" />
+
+              <!-- Asa direita -->
+              <path
+                d="M44 22C55 21 65 15 72 5L69 11L73 12L68 16L71 17L65 21L68 22L62 26L65 27L58 32L60 34L52 38L53 40L44 42V22Z"
+                fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.9" stroke-linejoin="round" />
+              <!-- Detalhes azuis na asa direita -->
+              <path d="M64 17L52 22L53 25L65 21Z" fill="url(#azulDetalhe)" />
+              <path d="M62 23L51 27L52 30L63 26Z" fill="url(#azulDetalhe)" />
+              <path d="M59 29L50 32L51 35L60 32Z" fill="url(#azulDetalhe)" />
+              <path d="M56 35L48 37L49 40L57 38Z" fill="url(#azulDetalhe)" />
+
+              <!-- Arco interno superior -->
+              <path d="M27 22C27 31 32 36 37 37V34C33.5 33 30 29 30 22H27Z" fill="url(#prataGrad)" />
+              <path d="M53 22C53 31 48 36 43 37V34C46.5 33 50 29 50 22H53Z" fill="url(#prataGrad)" />
+
+              <!-- Lâmina da espada -->
+              <path d="M40 5L43 9.5V43H37V9.5L40 5Z" fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.9"
+                stroke-linejoin="round" />
+              <!-- Detalhe azul central na lâmina -->
+              <path d="M40 9L41.4 11.2V41.5H38.6V11.2L40 9Z" fill="url(#azulDetalhe)" />
+
+              <!-- Guarda da espada -->
+              <path d="M28 42.5H52V47.5H28V42.5Z" fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.9" />
+              <!-- Detalhes azuis na guarda -->
+              <path d="M29.5 43.8H36.2V46.2H29.5Z" fill="url(#azulDetalhe)" />
+              <path d="M43.8 43.8H50.5V46.2H43.8Z" fill="url(#azulDetalhe)" />
+
+              <!-- Centro com estrela -->
+              <rect x="36.5" y="41.5" width="7" height="7" rx="1" fill="url(#prataGrad)" stroke="#94a3b8"
+                stroke-width="0.9" />
+              <path
+                d="M40 42.4L40.8 44.1L42.7 44.3L41.3 45.6L41.7 47.4L40 46.5L38.3 47.4L38.7 45.6L37.3 44.3L39.2 44.1L40 42.4Z"
+                fill="#e0f2fe" />
+
+              <!-- Cabo e pomo -->
+              <path d="M37.5 48.5H42.5V56.5C42.5 58.2 41.4 59 40 59C38.6 59 37.5 58.2 37.5 56.5V48.5Z"
+                fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.9" />
+              <path d="M37.8 50.5L42.2 52.2M37.8 53.5L42.2 55.2" stroke="#475569" stroke-width="1"
+                stroke-linecap="round" />
+              <circle cx="40" cy="59.2" r="2.2" fill="url(#prataGrad)" stroke="#94a3b8" stroke-width="0.8" />
+            </svg>
+          </div>
+
+        </div>
+        <div class="foco">
+          <h2>SEU FOCO NESTE CICLO</h2>
+          <p class="mut">Saia do resultado inicial e alcance a meta em cada disciplina.</p>
+        </div>
+        <div class="grid" id="subs"></div>
+        <div class="stk"><button class="go" id="start"></button></div>
+      </section>
+
+      <!-- TELA 2: PLANO DO DIA E EDITAL -->
+      <section class="view" id="v-plan">
+        <div class="top">
+          <h1>PLANO DO DIA</h1>
+        </div>
+        <p class="mut" style="margin-bottom:10px">Veja o que estudar hoje ou acompanhe o checklist verticalizado do
+          edital.</p>
+        <div class="seg">
+          <button class="on" data-s="mat">Matérias do dia</button>
+          <button data-s="ed">Edital</button>
+        </div>
+        <p class="mut" id="blurb"></p>
+        <div id="s-mat">
+          <div class="days" id="days"></div>
+          <div id="dh"></div>
+          <div id="tl" style="margin-top:12px"></div>
+        </div>
+        <div id="s-ed" style="display:none">
+          <div class="sj" id="sj"></div>
+          <div id="edb"></div>
+        </div>
+        <div class="stk"><button class="go alt" id="goHome">Voltar à Home e começar a estudar</button></div>
+      </section>
+
+      <!-- TELA 3: SIMULADOS -->
+      <section class="view" id="v-sim">
+        <div class="top">
+          <h1>SIMULADOS</h1>
+        </div>
+        <div class="panel sec">
+          <h2>SIMULADO REALIZADO</h2>
+          <div class="tg b2">
+            <span>Simulado Realizado</span>
+            <button class="sw" id="sw2" aria-label="Simulado realizado"></button>
+          </div>
+          <p class="mut" id="simDate" style="margin-top:8px">Registrar o término de um simulado completo.</p>
+        </div>
+        <div class="panel sec">
+          <h2>COMO FOI O SEU DESEMPENHO</h2>
+          <textarea id="notes"
+            placeholder="Escreva como foi o seu desempenho, onde perdeu tempo e o que ajustar..."></textarea>
+          <div class="sc">
+            <div><label>Português</label>
+              <div><input id="s0" inputmode="numeric" maxlength="2" placeholder="15"><span class="k">/24</span></div>
+            </div>
+            <div><label>Inglês BCT</label>
+              <div><input id="s1" inputmode="numeric" maxlength="2" placeholder="17"><span class="k">/24</span></div>
+            </div>
+            <div><label>Matemática</label>
+              <div><input id="s2" inputmode="numeric" maxlength="2" placeholder="21"><span class="k">/24</span></div>
+            </div>
+            <div><label>Física</label>
+              <div><input id="s3" inputmode="numeric" maxlength="2" placeholder="17"><span class="k">/24</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 4: REGISTROS -->
+      <section class="view" id="v-reg">
+        <div class="top">
+          <h1>REGISTROS</h1>
+        </div>
+        <p class="mut">Histórico dos simulados realizados, do mais novo para o mais antigo.</p>
+        <div class="reg-list" id="regList"></div>
+      </section>
+    </main>
+
+    <nav id="nav">
+      <button data-t="home" class="on">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" />
+        </svg>
+        Home
+      </button>
+      <button data-t="plan">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4" />
+        </svg>
+        Plano do dia
+      </button>
+      <button data-t="sim">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" />
+        </svg>
+        Simulados
+      </button>
+      <button data-t="reg">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 8v4l3 2" />
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        Registros
+      </button>
+    </nav>
+
+    <!-- OVERLAY DO CRONÔMETRO -->
+    <div id="ov">
+      <div class="k" style="font-size:20px">ESTUDANDO AGORA</div>
+      <div id="ovn" style="font-size:17px"></div>
+      <div class="tm" id="tm"></div>
+      <p class="mut" id="pauseHint">Pausas não contam nas horas líquidas</p>
+      <button class="go" id="pauseBtn" style="justify-content:center;background:#ffa726">Pausar cronômetro</button>
+      <button class="go" id="fin" style="justify-content:center">Concluir bloco</button>
+      <button class="pill" id="stop" style="margin:0">Voltar sem concluir</button>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const STORAGE_KEY = "eear_bct_state_v1";
+
+    const REV = [540, "Revisões espaçadas"];
+    const ERR = [45, "Correção e caderno de erros"];
+    const PLAN = [
+      { n: "Segunda", t: "Matemática", o: "Começar a semana com Matemática e manter contato com as quatro matérias.", b: [REV, [90, "Matemática • conteúdo prioritário (Álgebra/Funções)"], [90, "Matemática • lista de exercícios"], [90, "Português • sintaxe"], [90, "Física • Mecânica"], [90, "Inglês • interpretação de texto"], ERR] },
+      { n: "Terça", t: "Física", o: "Dar volume à Física, em especial Mecânica e Hidrostática, sem abandonar Matemática.", b: [REV, [90, "Física • conteúdo prioritário"], [90, "Física • exercícios"], [90, "Matemática • exercícios de Álgebra/Funções"], [90, "Português • questões de gramática"], [90, "Inglês • vocabulário e leitura"], ERR] },
+      { n: "Quarta", t: "Matemática", o: "Aumentar autonomia, precisão e velocidade em Matemática.", b: [REV, [90, "Matemática • conteúdo da semana"], [90, "Matemática • questões médias e difíceis"], [90, "Português • concordância"], [90, "Física • exercícios variados"], [90, "Inglês • gramática contextualizada"], ERR] },
+      { n: "Quinta", t: "Português", o: "Atacar os erros de sintaxe, regência e concordância que mais afetam a pontuação.", b: [REV, [90, "Português • regência e crase"], [90, "Português • sintaxe e interpretação"], [90, "Matemática • exercícios cumulativos"], [90, "Física • conteúdo e questões"], [90, "Inglês • interpretação de texto"], ERR] },
+      { n: "Sexta", t: "Consolidação", o: "Misturar assuntos para reconhecer o método sem depender do título do tópico.", b: [REV, [90, "Matemática • lista mista"], [90, "Física • lista mista"], [90, "Português • gramática e texto"], [90, "Inglês • leitura e questões"], [90, "Lista mista das quatro matérias"], ERR] },
+      { n: "Sábado", t: "Simulado", o: "Treinar resistência, gerenciamento do tempo e estratégia de prova.", b: [[45, "Revisão leve e preparação"], [260, "Simulado completo, cronometrado e sem consulta"], [150, "Correção detalhada por matéria"], [85, "Refazer questões erradas e registrar causas"]] },
+      { n: "Domingo", t: "Revisão e recuperação", o: "Consolidar a semana e redistribuir prioridades, sem carga máxima.", b: [[90, "Revisão geral da semana"], [90, "Matéria de pior resultado no simulado"], [90, "Segunda matéria de pior resultado"], [60, "Inglês • leitura e vocabulário"], [30, "Análise dos resultados e planejamento"]] }
+    ];
+
+    const FOCO = [
+      ["Português", 15, 21, "Sintaxe, regência e concordância"],
+      ["Inglês BCT", 17, 21, "Interpretação e vocabulário"],
+      ["Matemática", 21, 22, "Álgebra e Funções"],
+      ["Física", 17, 21, "Mecânica e Hidrostática"]
+    ];
+
+    const SYLLABUS = {
+      "Português": [
+        "Interpretação de textos literários e não literários",
+        "Fonética: sílaba, separação silábica, encontros vocálicos e consonantais",
+        "Tonicidade, acentuação gráfica e ortografia",
+        "Processos de formação de palavras",
+        "Substantivos: classificação e flexão",
+        "Adjetivos: classificação, flexão e locução adjetiva",
+        "Advérbios: classificação e locução adverbial",
+        "Conjunções coordenativas e subordinativas",
+        "Verbos: flexão de número, pessoa, modo, tempo e voz",
+        "Verbos regulares, irregulares, defectivos, abundantes, auxiliares e principais",
+        "Conjugação dos tempos simples e compostos",
+        "Pronomes: classificação e emprego",
+        "Pontuação",
+        "Período simples: termos essenciais, integrantes e acessórios",
+        "Período composto: coordenação, subordinação e orações reduzidas",
+        "Concordância verbal e nominal",
+        "Regência verbal e nominal",
+        "Crase",
+        "Colocação pronominal",
+        "Tipos de discurso",
+        "Figuras de linguagem"
+      ],
+      "Matemática": [
+        "Funções: definição, domínio, contradomínio, imagem e gráficos",
+        "Funções injetoras, sobrejetoras, bijetoras, crescentes, decrescentes, compostas e inversas",
+        "Funções polinomiais do 1º grau e quadráticas",
+        "Funções modulares, exponenciais e logarítmicas",
+        "Equações, inequações e sistemas",
+        "Sequências, progressões aritméticas e geométricas",
+        "Matrizes: conceitos, igualdade e operações",
+        "Determinantes e sistemas lineares",
+        "Análise combinatória: princípio fundamental da contagem, arranjos, combinações e permutações simples",
+        "Probabilidade",
+        "Trigonometria: razões no triângulo retângulo; arcos e ângulos em graus e radianos",
+        "Ciclo trigonométrico, funções, identidades e fórmulas trigonométricas",
+        "Leis dos senos e dos cossenos; equações e inequações trigonométricas",
+        "Números complexos: conceitos, conjugado, igualdade, operações e potências de i",
+        "Plano de Argand-Gauss, módulo, argumento e forma trigonométrica",
+        "Polinômios: conceito, grau, valor numérico, polinômio nulo, identidade e operações",
+        "Equações polinomiais: teorema fundamental da Álgebra, decomposição, multiplicidade e raízes complexas",
+        "Relações de Girard",
+        "Geometria plana: ângulos e polígonos, elementos, propriedades, perímetros e áreas",
+        "Triângulos: existência, classificação, congruência, semelhança, relações métricas e áreas",
+        "Quadriláteros notáveis",
+        "Circunferência e círculo",
+        "Geometria espacial: poliedros e propriedades",
+        "Prismas: diagonais, áreas e volumes",
+        "Pirâmides, cilindros, cones e esferas: conceitos, áreas e volumes",
+        "Estatística: população, amostra, variável, tabelas, gráficos e distribuição de frequência",
+        "Histograma, polígono de frequência, moda, média e mediana",
+        "Geometria analítica do ponto: ponto médio, baricentro, distância, área e alinhamento",
+        "Geometria analítica da reta: equações, posições, paralelismo, perpendicularismo e distâncias",
+        "Geometria analítica da circunferência: equações e posições relativas"
+      ],
+      "Física": [
+        "Conceitos básicos: ordem de grandeza, notação científica, sistemas de unidades e mensuração",
+        "Gráficos, grandezas escalares e vetoriais; operações, composição e decomposição de vetores",
+        "Mecânica: tempo, espaço, velocidade, aceleração, referencial e interpretação de gráficos",
+        "MRU: conceito, equação horária e gráficos",
+        "MRUV: equações horárias, equação de Torricelli e gráficos",
+        "Aceleração da gravidade, queda livre e lançamento de projéteis",
+        "Movimento Circular Uniforme",
+        "Massa, quantidade de movimento, força e variação da quantidade de movimento",
+        "Leis de Newton, inércia, referenciais e aplicações",
+        "Lei de Hooke; centro de massa e centro de gravidade",
+        "Forças internas/externas; impulso, conservação da quantidade de movimento e colisões",
+        "Torque e equilíbrio estático de ponto material e corpos extensos",
+        "Atrito, peso, normal, tração, diagramas de forças e movimento circular",
+        "Hidrostática: pressão, densidade, unidades e pressão atmosférica; experiência de Torricelli",
+        "Princípios de Pascal, Stevin e Arquimedes; vasos comunicantes, flutuação e empuxo",
+        "Trabalho, energia, potência e rendimento; energias cinética e potencial",
+        "Conservação da energia mecânica; forças conservativas, dissipativas e dissipação",
+        "Gravitação universal, aceleração gravitacional e leis de Kepler",
+        "Eletrostática: carga, eletrização, princípios e Lei de Coulomb",
+        "Campo, trabalho e potencial elétricos; linhas de campo, superfícies equipotenciais, Lei de Gauss e blindagem",
+        "Capacidade elétrica, capacitores e associações",
+        "Correntes contínua e alternada; condutores, isolantes e efeitos da corrente",
+        "Lei de Ohm, resistores, associações, resistividade e Ponte de Wheatstone",
+        "Circuitos; geradores, receptores, associações e medidores elétricos",
+        "Tensão, corrente, potência, energia e consumo em dispositivos elétricos",
+        "Ímãs, linhas de campo, campo terrestre, bússola e substâncias magnéticas",
+        "Campo magnético gerado por correntes; Biot-Savart, Ampère e eletroímãs",
+        "Força magnética em cargas e condutores; indução, Faraday, Lenz e transformadores",
+        "Oscilações, MHS, pulsos e ondas; período, frequência, velocidade e comprimento de onda",
+        "Reflexão, refração, difração, polarização, interferência e princípio de Huygens",
+        "Ondas sonoras, qualidades do som, tubos sonoros e efeito Doppler",
+        "Óptica geométrica: fontes, meios, sombra, penumbra e espelhos planos/esféricos",
+        "Refração, lâminas, prismas, lentes, formação de imagens, instrumentos e defeitos da visão",
+        "Calor e temperatura, escalas termométricas, equilíbrio e transferência de calor",
+        "Capacidade térmica, calor específico, condução, dilatação e mudanças de estado",
+        "Gases ideais, equação de Clapeyron, máquinas térmicas, ciclo de Carnot e leis da Termodinâmica",
+        "Modelos atômicos e propriedades térmicas, elétricas e magnéticas dos materiais",
+        "Espectro eletromagnético e tecnologias; radiações e interação com materiais",
+        "Natureza corpuscular das ondas eletromagnéticas, transformações nucleares e radioatividade"
+      ],
+      "Inglês BCT": [
+        "Artigos definidos e indefinidos",
+        "Substantivos: gênero, singular/plural, compostos, contáveis/incontáveis e possessivo",
+        "Adjetivos: posição, formação com gerúndio/particípio e graus de comparação",
+        "Pronomes pessoais do caso reto e oblíquo",
+        "Pronomes indefinidos, relativos, demonstrativos, possessivos e reflexivos",
+        "Pronomes e advérbios interrogativos; determinantes e quantificadores",
+        "Advérbios: formação, tipos e uso",
+        "Numerais, preposições e conjunções",
+        "Verbos regulares, irregulares e auxiliares",
+        "Simple Present e Present Progressive",
+        "Simple Past e Past Progressive",
+        "Future e Perfect Tenses",
+        "Modal verbs",
+        "Infinitivo e gerúndio",
+        "Modos imperativo e subjuntivo",
+        "Vozes ativa, passiva e reflexiva",
+        "Phrasal verbs",
+        "Forma verbal enfática",
+        "Question tags e tag answers",
+        "Discurso direto e indireto",
+        "Estrutura da oração e período composto",
+        "Prefixos e sufixos",
+        "Marcadores do discurso",
+        "Compreensão de textos gerais: ideia central, inferência, referência, propósito e detalhes",
+        "Compreensão de textos técnicos: aviação, tecnologia, ciência, segurança e procedimentos"
+      ]
+    };
+
+    const SJ = Object.keys(SYLLABUS);
+    const today = (new Date().getDay() + 6) % 7;
+    let day = today;
+    let sj = 0;
+    let blk = -1;
+    let tmr = null;
+    let secs = 0;
+    let paused = false;
+
+    function getDayMonth(dateObj = new Date()) {
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      return `${dd}/${mm}`;
+    }
+
+    function defaultState() {
+      const ed = {};
+      SJ.forEach((k) => { ed[k] = SYLLABUS[k].map(() => false); });
+      return {
+        done: PLAN.map((d) => d.b.map(() => false)),
+        ed,
+        simDone: false,
+        simDateText: "",
+        activeRegId: null,
+        notes: "",
+        scores: ["", "", "", ""],
+        records: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        if (Array.isArray(parsed.done)) base.done = parsed.done;
+        if (parsed.ed && typeof parsed.ed === "object") {
+          SJ.forEach((k) => {
+            if (Array.isArray(parsed.ed[k])) {
+              base.ed[k] = SYLLABUS[k].map((_, idx) => Boolean(parsed.ed[k][idx]));
+            }
+          });
+        }
+        base.simDone = Boolean(parsed.simDone);
+        base.simDateText = parsed.simDateText || "";
+        base.activeRegId = parsed.activeRegId || null;
+        base.notes = parsed.notes || "";
+        if (Array.isArray(parsed.scores)) base.scores = parsed.scores;
+        if (Array.isArray(parsed.records)) base.records = parsed.records;
+        return base;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function hasSimContent() {
+      const hasNote = state.notes.trim().length > 0;
+      const hasScore = state.scores.some((v) => String(v).trim() !== "");
+      return hasNote || hasScore;
+    }
+
+    function syncActiveRecord(moveToTop = false) {
+      if (!state.simDone || !hasSimContent()) return;
+
+      const now = new Date();
+      const dayMonth = getDayMonth(now);
+      const snapshotScores = state.scores.map((v) => (String(v).trim() === "" ? "" : String(Math.min(24, Math.max(0, Number(v))))));
+      const snapshotNotes = state.notes.trim();
+
+      const existingIdx = state.activeRegId
+        ? state.records.findIndex((r) => r.id === state.activeRegId)
+        : -1;
+
+      if (existingIdx >= 0) {
+        const updated = {
+          ...state.records[existingIdx],
+          dateLabel: state.records[existingIdx].dateLabel || dayMonth,
+          scores: snapshotScores,
+          notes: snapshotNotes
+        };
+        if (moveToTop) {
+          state.records.splice(existingIdx, 1);
+          state.records.unshift(updated);
+        } else {
+          state.records[existingIdx] = updated;
+        }
+      } else {
+        const newId = "reg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        state.activeRegId = newId;
+        state.records.unshift({
+          id: newId,
+          createdAt: now.getTime(),
+          dateLabel: dayMonth,
+          scores: snapshotScores,
+          notes: snapshotNotes
+        });
+      }
+    }
+
+    function fmt(m) {
+      const h = Math.floor(m / 60), r = m % 60;
+      return h ? h + "h" + (r ? String(r).padStart(2, "0") : "") : r + "m";
+    }
+
+    function clock(s) {
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const x = s % 60;
+      const p = (n) => String(n).padStart(2, "0");
+      return (h ? p(h) + ":" : "") + p(m) + ":" + p(x);
+    }
+
+    function toast(t) {
+      const e = $("#toast");
+      e.textContent = t;
+      e.classList.add("on");
+      setTimeout(() => e.classList.remove("on"), 1800);
+    }
+
+    function renderHome() {
+      const curScores = [
+        Number(state.scores[0]) || FOCO[0][1],
+        Number(state.scores[1]) || FOCO[1][1],
+        Number(state.scores[2]) || FOCO[2][1],
+        Number(state.scores[3]) || FOCO[3][1]
+      ];
+
+      $("#subs").innerHTML = FOCO.map((f, idx) => {
+        const val = Math.min(24, Math.max(0, curScores[idx]));
+        const c = 2 * Math.PI * 26;
+        return `<div class="panel sub">
+          <h3>${f[0]}</h3>
+          <div class="row">
+            <div class="rg">
+              <svg width="62" height="62" viewBox="0 0 62 62">
+                <circle cx="31" cy="31" r="26" fill="none" stroke="#3a2c20" stroke-width="6"/>
+                <circle cx="31" cy="31" r="26" fill="none" stroke="#ff5a0a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c * val) / 24} ${c}"/>
+              </svg>
+              <span>${val}</span>
+            </div>
+            <div class="m">Atual: <b>${val}/24</b><br>Meta: <b>${f[2]}+</b></div>
+          </div>
+          <span class="tag">Foco: ${f[3]}</span>
+        </div>`;
+      }).join("");
+
+      const i = state.done[today].indexOf(false);
+      const b = $("#start");
+      if (i < 0) {
+        b.disabled = true;
+        b.innerHTML = `<span>DIA CONCLUÍDO<small>Todos os blocos de hoje foram feitos</small></span>`;
+      } else {
+        const x = PLAN[today].b[i];
+        b.disabled = false;
+        b.innerHTML = `<span>COMEÇAR A ESTUDAR<small>Agora: ${fmt(x[0])} • ${x[1]}</small></span>
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#17110c"/></svg>`;
+      }
+    }
+
+    function runTick() {
+      clearInterval(tmr);
+      tmr = setInterval(() => {
+        if (paused) return;
+        secs--;
+        $("#tm").textContent = clock(secs);
+        if (secs <= 0) finishBlock();
+      }, 1000);
+    }
+
+    function startBlock() {
+      const i = state.done[today].indexOf(false);
+      if (i < 0) return;
+      blk = i;
+      paused = false;
+      const x = PLAN[today].b[i];
+      secs = 9 * 3600;
+      $("#ovn").textContent = x[1];
+      $("#tm").textContent = clock(secs);
+      $("#pauseBtn").textContent = "Pausar cronômetro";
+      $("#ov").classList.add("on");
+      runTick();
+    }
+
+    function stopBlock() {
+      clearInterval(tmr);
+      paused = false;
+      $("#ov").classList.remove("on");
+    }
+
+    function finishBlock() {
+      if (blk >= 0) {
+        state.done[today][blk] = true;
+        saveState();
+        toast("Bloco concluído e salvo");
+      }
+      stopBlock();
+      blk = -1;
+      renderHome();
+      renderDay();
+    }
+
+    function tab(t) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + t));
+      document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+      $("main").scrollTop = 0;
+    }
+
+    function renderDay() {
+      $("#days").innerHTML = PLAN.map((d, i) =>
+        `<button data-i="${i}" class="${i === day ? "on " : ""}${i === today ? "td" : ""}">${d.n.slice(0, 3)}</button>`
+      ).join("");
+
+      const d = PLAN[day];
+      $("#dh").innerHTML = `<div class="k" style="font-size:20px">${d.n} • ${d.t}</div><p class="mut">${d.o}</p>`;
+      const n = state.done[day].indexOf(false);
+      $("#tl").innerHTML = d.b.map((x, i) =>
+        `<button class="it${state.done[day][i] ? " done" : i === n ? " now" : ""}" data-i="${i}"><span>${x[1]}</span><b>${fmt(x[0])}</b></button>`
+      ).join("");
+    }
+
+    function renderEd() {
+      $("#sj").innerHTML = SJ.map((s, i) =>
+        `<button data-i="${i}" class="${i === sj ? "on" : ""}">${s}</button>`
+      ).join("");
+
+      const subjName = SJ[sj];
+      const items = SYLLABUS[subjName];
+      const checks = state.ed[subjName];
+      const count = checks.filter(Boolean).length;
+      const pct = Math.round((count / items.length) * 100);
+
+      $("#edb").innerHTML = `
+        <div class="k" style="font-size:19px">${subjName} • ${count} de ${items.length} tópicos dominados (${pct}%)</div>
+      
+        
+        <div style="margin-top:6px">
+          ${items.map((t, i) => `
+            <div class="rw">
+              <button class="ck${checks[i] ? " on" : ""}" data-i="${i}" role="checkbox" aria-checked="${checks[i]}">${checks[i] ? "✓" : ""}</button>
+              <span>${t}</span>
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    const BL = {
+      mat: "Visão geral do dia: toque em um bloco para marcar ou desmarcar como concluído.",
+      ed: "Checklist verticalizado do edital: marque cada tópico somente quando estiver dominado."
+    };
+
+    function setSeg(s) {
+      document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+      $("#s-mat").style.display = s === "mat" ? "" : "none";
+      $("#s-ed").style.display = s === "ed" ? "" : "none";
+      $("#blurb").textContent = BL[s];
+    }
+
+    function renderRecords() {
+      const ordered = [...state.records].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const box = $("#regList");
+
+      if (!ordered.length) {
+        box.innerHTML = `<div class="panel"><p class="mut">Nenhum simulado salvo ainda. Ative "Simulado Realizado" e preencha notas ou feedback em Simulados para mover para cá.</p></div>`;
+        return;
+      }
+
+      const labels = ["Português", "Inglês BCT", "Matemática", "Física"];
+      box.innerHTML = ordered.map((rec) => {
+        const sc = Array.isArray(rec.scores) ? rec.scores : ["", "", "", ""];
+        const numericSum = sc.reduce((acc, v) => acc + (String(v).trim() !== "" ? Number(v) : 0), 0);
+        const anyScore = sc.some((v) => String(v).trim() !== "");
+
+        return `<div class="reg-item">
+          <div class="reg-head">
+            <span class="reg-date">${rec.dateLabel || getDayMonth()}</span>
+            <div class="reg-head-right">
+              <span class="reg-total">${anyScore ? `${numericSum}/96` : "Sem notas"}</span>
+              <button class="reg-del" data-id="${rec.id}" title="Excluir registro" aria-label="Excluir registro">✕</button>
+            </div>
+          </div>
+          <div class="reg-scores">
+            ${labels.map((lb, idx) => `<span>${lb}: <b>${sc[idx] !== "" && sc[idx] !== undefined ? `${sc[idx]}/24` : "—"}</b></span>`).join("")}
+          </div>
+          <div class="reg-fb">${rec.notes ? rec.notes : "Sem feedback registrado."}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderSim() {
+      $("#sw2").classList.toggle("on", state.simDone);
+      $("#simDate").textContent = state.simDone && state.simDateText
+        ? `Registrado em ${state.simDateText}`
+        : "Registrar o término de um simulado completo.";
+      $("#notes").value = state.notes;
+      ["#s0", "#s1", "#s2", "#s3"].forEach((id, idx) => {
+        $(id).value = state.scores[idx] || "";
+      });
+      renderRecords();
+    }
+
+    $("#start").onclick = startBlock;
+    $("#stop").onclick = stopBlock;
+    $("#fin").onclick = finishBlock;
+    $("#pauseBtn").onclick = () => {
+      paused = !paused;
+      $("#pauseBtn").textContent = paused ? "Retomar cronômetro" : "Pausar cronômetro";
+    };
+
+    document.querySelectorAll("#nav button").forEach((b) => {
+      b.onclick = () => tab(b.dataset.t);
+    });
+    $("#goHome").onclick = () => tab("home");
+
+    $("#days").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) { day = +b.dataset.i; renderDay(); }
+    };
+
+    $("#tl").onclick = (e) => {
+      const b = e.target.closest(".it");
+      if (b) {
+        const idx = +b.dataset.i;
+        state.done[day][idx] = !state.done[day][idx];
+        saveState();
+        renderDay();
+        renderHome();
+      }
+    };
+
+    $("#sj").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) { sj = +b.dataset.i; renderEd(); }
+    };
+
+    $("#edb").onclick = (e) => {
+      const b = e.target.closest(".ck");
+      if (b) {
+        const subjName = SJ[sj];
+        const idx = +b.dataset.i;
+        state.ed[subjName][idx] = !state.ed[subjName][idx];
+        saveState();
+        renderEd();
+      }
+    };
+
+    document.querySelectorAll(".seg button").forEach((b) => {
+      b.onclick = () => setSeg(b.dataset.s);
+    });
+
+    $("#sw2").onclick = () => {
+      state.simDone = !state.simDone;
+      if (state.simDone) {
+        const dm = getDayMonth(new Date());
+        state.simDateText = dm;
+        if (!hasSimContent()) {
+          state.activeRegId = null;
+        }
+        syncActiveRecord(true);
+        saveState();
+        renderSim();
+        toast(hasSimContent() ? "Salvo na aba Registros" : "Simulado ativado");
+      } else {
+        state.simDateText = "";
+        saveState();
+        renderSim();
+        toast("Registro desmarcado");
+      }
+    };
+
+    $("#notes").oninput = (e) => {
+      state.notes = e.target.value;
+      syncActiveRecord(false);
+      saveState();
+      renderRecords();
+    };
+
+    ["#s0", "#s1", "#s2", "#s3"].forEach((id, idx) => {
+      $(id).oninput = (e) => {
+        const digits = e.target.value.replace(/\D/g, "");
+        e.target.value = digits;
+        state.scores[idx] = digits;
+        syncActiveRecord(false);
+        saveState();
+        renderHome();
+        renderRecords();
+      };
+    });
+
+    $("#regList").onclick = (e) => {
+      const btn = e.target.closest(".reg-del");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      state.records = state.records.filter((r) => r.id !== id);
+      if (state.activeRegId === id) {
+        state.activeRegId = null;
+      }
+      saveState();
+      renderRecords();
+      toast("Registro excluído");
+    };
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => { });
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      $("#installBtn").style.display = "inline-block";
+    });
+    $("#installBtn").onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $("#installBtn").style.display = "none";
+    };
+
+    setSeg("mat");
+    renderDay();
+    renderEd();
+    renderSim();
+    renderHome();
+
+    const APP_PIN = "1909";
+    const UNLOCK_KEY = "eear_bct_unlocked_v1";
+
+    function checkLock() {
+      if (localStorage.getItem(UNLOCK_KEY) === "1") {
+        $("#lock").classList.add("hide");
+      }
+    }
+
+    function tryUnlock() {
+      if ($("#pinInput").value.trim() === APP_PIN) {
+        localStorage.setItem(UNLOCK_KEY, "1");
+        $("#lock").classList.add("hide");
+        $("#pinErr").textContent = "";
+      } else {
+        $("#pinErr").textContent = "PIN incorreto";
+        $("#pinInput").value = "";
+        $("#pinInput").focus();
+      }
+    }
+
+    $("#pinBtn").onclick = tryUnlock;
+    $("#pinInput").onkeydown = (e) => { if (e.key === "Enter") tryUnlock(); };
+    checkLock();
+  </script>
+</body>
+
+</html>

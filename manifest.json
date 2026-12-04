@@ -1,0 +1,19 @@
+{
+  "name": "EEAR • BCT — Plano de Estudos",
+  "short_name": "EEAR • BCT",
+  "description": "Organizador de estudos, checklist do edital e registro de simulados para EEAR BCT.",
+  "start_url": "./prototipo.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1322",
+  "theme_color": "#ff5a0a",
+  "icons": [
+    {
+      "src": "icon.jpeg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
